@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   lint:
-    runs-on: [self-hosted]
+    runs-on: [rust-unpriv]
     steps:
       - uses: actions/checkout@v7
       # The self-hosted runner image has no Rust toolchain preinstalled,
@@ -42,7 +42,7 @@ jobs:
       - run: cargo clippy --workspace --all-features --locked -- -D warnings
 
   test:
-    runs-on: [self-hosted]
+    runs-on: [rust-unpriv]
     steps:
       - uses: actions/checkout@v7
       # The self-hosted runner image has no Rust toolchain preinstalled,
@@ -64,7 +64,7 @@ jobs:
       - run: cargo test --workspace --all-features --locked
 
   build:
-    runs-on: [self-hosted]
+    runs-on: [rust-unpriv]
     steps:
       - uses: actions/checkout@v7
       # The self-hosted runner image has no Rust toolchain preinstalled,
@@ -86,7 +86,7 @@ jobs:
       - run: cargo build --workspace --all-features --locked
 
   ui:
-    runs-on: [self-hosted]
+    runs-on: [rust-unpriv]
     strategy:
       matrix:
         project: [ui, client]
